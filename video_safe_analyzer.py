@@ -3,9 +3,9 @@ import numpy as np
 from ultralytics import YOLO
 
 
-video = r"dataset\outside_cam_train.mp4"
+video = r"dataset/outside_cam_train.mp4"
 # Load trained model
-model = YOLO(r"runs/detect/train/weights/best.pt")
+model = YOLO(r"best.pt")
 
 
 #  --------- Zone selector for restricted area ---------
