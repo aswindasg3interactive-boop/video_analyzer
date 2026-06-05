@@ -13,9 +13,9 @@ else:
     print("No GPU detected. Using CPU for inference.")
 
 
-video = r"dataset/outside_cam_train.mp4"
+video = r"test_video/example_video.mp4"
 # Load trained model
-model = YOLO(r"runs/detect/train/weights/best.pt")
+model = YOLO(r"best.pt")
 
 
 #  --------- Zone selector for restricted area ---------
