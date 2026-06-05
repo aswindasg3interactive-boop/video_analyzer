@@ -80,7 +80,7 @@ After installation, rerun the application.
 At the top of the Python file, locate:
 
 ```python
-video = r"dataset\outside_cam_train.mp4"
+video = r"test_video/example_video.mp4"
 ```
 
 Replace this path with the path of your desired video if required.
