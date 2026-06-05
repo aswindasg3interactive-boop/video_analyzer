@@ -3,6 +3,9 @@ import numpy as np
 from ultralytics import YOLO
 import torch
 
+# vide path
+video = r"test_video/example_video.mp4"
+
 
 # use gpu if available else use cpu
 DEVICE = 0 if torch.cuda.is_available() else "cpu"
@@ -13,7 +16,7 @@ else:
     print("No GPU detected. Using CPU for inference.")
 
 
-video = r"test_video/example_video.mp4"
+
 # Load trained model
 model = YOLO(r"best.pt")
 
