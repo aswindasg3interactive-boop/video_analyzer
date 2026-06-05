@@ -1,11 +1,21 @@
 import cv2
 import numpy as np
 from ultralytics import YOLO
+import torch
+
+
+# use gpu if available else use cpu
+DEVICE = 0 if torch.cuda.is_available() else "cpu"
+
+if DEVICE == 0:
+    print("GPU detected. Using GPU for inference.")
+else:
+    print("No GPU detected. Using CPU for inference.")
 
 
 video = r"dataset/outside_cam_train.mp4"
 # Load trained model
-model = YOLO(r"best.pt")
+model = YOLO(r"runs/detect/train/weights/best.pt")
 
 
 #  --------- Zone selector for restricted area ---------
@@ -122,13 +132,13 @@ while True:
 
     # Run detection every 3 frames
     if frame_count % 5 == 0:
-
         last_results = model.track(
             frame,
             persist=True,
-            device=0,   # gpu
+            device=DEVICE,   # gpu or cpu
             verbose=False
         )
+
 
     # Use latest tracking results
     results = last_results
